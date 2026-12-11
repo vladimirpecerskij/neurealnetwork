@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Распознавание цифр ИИ</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f0f2f5; margin-top: 50px; }
+        #canvas { border: 3px solid #333; background: #000; cursor: crosshair; }
+        .controls { margin: 20px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 5px; border: none; background: #007bff; color: white; margin: 5px; }
+        button#clear { background: #dc3545; }
+        #result { font-size: 24px; font-weight: bold; color: #28a745; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Нарисуйте цифру от 0 до 9 в квадрате</h1>
+    <!-- MNIST обучался на черном фоне белыми линиями, размер 280x280 для удобства рисования -->
+    <canvas id="canvas" width="280" height="280"></canvas>
+    <div class="controls">
+        <button id="clear">Очистить</button>
+        <button id="predict">Распознать цифру ИИ</button>
+    </div>
+    <div id="result"></div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        // Настройка кисти (рисуем белым по черному, как в MNIST)
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 16;
+        ctx.lineCap = 'round';
+
+        canvas.onmousedown = () => drawing = true;
+        canvas.onmouseup = () => { drawing = false; ctx.beginPath(); };
+        canvas.onmousemove = draw;
+
+        function draw(e) {
+            if (!drawing) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        document.getElementById('clear').onclick = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('result').innerText = '';
+        };
+
+        document.getElementById('predict').onclick = async () => {
+            // Создаем временный скрытый мини-canvas 28x28 для ИИ
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 28;
+            tempCanvas.height = 28;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.drawImage(canvas, 0, 0, 28, 28);
+
+            // Получаем пиксели (RGBA)
+            const imgData = tempCtx.getImageData(0, 0, 28, 28);
+            const pixels = [];
+            
+            // Вытаскиваем только яркость (MNIST использует градации серого от 0 до 1)
+            for (let i = 0; i < imgData.data.length; i += 4) {
+                // Берем только красный канал (так как рисуем белым, R=G=B)
+                pixels.push(imgData.data[i] / 255.0);
+            }
+
+            document.getElementById('result').innerText = 'Анализ...';
+
+            // Отправляем JSON-массив пикселей на наш Flask-сервер
+            const response = await fetch('/predict_web', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ image: pixels })
+            });
+            const resData = await response.json();
+            document.getElementById('result').innerText = `ИИ думает, что это цифра: ${resData.predicted_digit}`;
+        };
+    </script>
+</body>
+</html>
