@@ -20,6 +20,50 @@
 
 ---
 
+---
+
+## 💻 Реализованные скрипты, веб-приложение и графики в репозитории
+
+### Практические задачи и модели (`Python`)
+
+| Задача / Тема | Файл с кодом | Датасет / Артефакт | График обучения |
+| :--- | :--- | :--- | :--- |
+| **1. Полносвязная сеть (MNIST MLP)** | [`ex1.py`](ex1.py) | [`my_mnist_model.h5`](my_mnist_model.h5), [`my_stable_mnist_model.h5`](my_stable_mnist_model.h5) | [`Figure_1.png`](Figure_1.png) |
+| **2. Регуляризация и Dropout** | [`task2_dropout.py`](task2_dropout.py) | — | [`Figure_2.png`](Figure_2.png) |
+| **3. Свёрточная сеть (CNN CIFAR-10)** | [`task3_cnn.py`](task3_cnn.py) | — | [`Figure_3.png`](Figure_3.png) |
+| **4. Глубокая многослойная CNN** | [`task4_deep_cnn.py`](task4_deep_cnn.py) | — | — |
+| **5. Рекуррентная сеть (RNN / LSTM)** | [`task5_rnn.py`](task5_rnn.py) | [`stock_prices.csv`](stock_prices.csv) | — |
+| **6. Анализ тональности текста** | [`task6_sentiment.py`](task6_sentiment.py) | [`sentiment_data.csv`](sentiment_data.csv) | — |
+| **7. Генеративная сеть (GAN MNIST)** | [`task7_gan.py`](task7_gan.py) | — | [`Figure_7.png`](Figure_7.png) |
+| **8. Глубокая свёрточная GAN (DCGAN)** | [`task8_dcgan.py`](task8_dcgan.py) | [`img_align_celeba/`](img_align_celeba/) | [`Figure_8.png`](Figure_8.png) |
+| **9. REST API для инференса модели** | [`task9_api.py`](task9_api.py) | — | — |
+| **10. Transfer Learning** | [`task10_transfer.py`](task10_transfer.py) | — | [`Figure_10.png`](Figure_10.png) |
+| **11. Сегментация изображений (U-Net)** | [`task11_segmentation.py`](task11_segmentation.py) | — | [`Figure_11.png`](Figure_11.png) |
+| **12. Обучение с подкреплением (Q-Learning)** | [`task12_qlearning.py`](task12_qlearning.py) | — | — |
+| **13. Детекция объектов (Object Detection)** | [`task13_detection.py`](task13_detection.py) | — | [`Figure_13.png`](Figure_13.png) |
+| **14. Классификация аудиоспектрограмм** | [`task14_audio.py`](task14_audio.py) | — | [`Figure_14.png`](Figure_14.png) |
+| **15. Генерация текста (Text Generation)** | [`task15_text_gen.py`](task15_text_gen.py) | — | — |
+| **16. Механизм внимания (Attention)** | [`task16_attention.py`](task16_attention.py) | — | — |
+| **17. Подбор гиперпараметров (Keras Tuner)** | [`task17_tuner.py`](task17_tuner.py) | — | — |
+| **18. Маскированное языковое моделирование (MLM)** | [`task18_mlm.py`](task18_mlm.py) | — | — |
+| **19. Поиск аномалий (Autoencoder)** | [`task19_anomalies.py`](task19_anomalies.py) | — | [`Figure_19.png`](Figure_19.png) |
+| **20. Система вопрос-ответ (QA)** | [`task20_qa.py`](task20_qa.py) | — | — |
+| **21. Вариационный автоэнкодер (VAE)** | [`task21_vae.py`](task21_vae.py) | — | [`Figure_21.png`](Figure_21.png) |
+| **22. Рекомендательная система** | [`task22_recommender.py`](task22_recommender.py) | — | [`Figure_22.png`](Figure_22.png) |
+| **24. Интеграция с LLM (API / HF / Local)** | [`task24_llm_api.py`](task24_llm_api.py), [`task24_hf_api.py`](task24_hf_api.py), [`task24_local_llm.py`](task24_local_llm.py) | — | — |
+| **Веб-приложение с интерфейсом** | [`app_web.py`](app_web.py) | [`templates/`](templates/) | — |
+
+### Примеры визуализации результатов
+
+| Классификация (MLP) | Генерация цифр (GAN) | Генерация лиц (DCGAN) |
+| :---: | :---: | :---: |
+| ![MLP](Figure_1.png) | ![GAN](Figure_7.png) | ![DCGAN](Figure_8.png) |
+
+| Сегментация (U-Net) | Поиск аномалий | Вариационный автоэнкодер (VAE) |
+| :---: | :---: | :---: |
+| ![UNet](Figure_11.png) | ![Anomalies](Figure_19.png) | ![VAE](Figure_21.png) |
+
+
 ## 📚 Полный каталог 120 практических задач
 
 ### 1. Базовые нейронные сети, регуляризация и основы CV / NLP (Задачи 1–10)
